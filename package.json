@@ -11,6 +11,7 @@
     "seed": "node scripts/seed-flashcards.js"
   },
   "dependencies": {
+    "@clerk/clerk-sdk-node": "^4.13.23",
     "@clerk/nextjs": "^6.25.0",
     "bcryptjs": "^2.4.3",
     "jsonwebtoken": "^9.0.2",
