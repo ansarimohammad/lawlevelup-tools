@@ -33,10 +33,8 @@ export default function RootLayout({ children }) {
             <div className="w-64 bg-blue-600 text-white h-screen fixed left-0 top-0 shadow-xl z-10">
               <div className="p-6">
                 <Link href="/" className="flex items-center space-x-3 mb-8">
-                  <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center">
-                    <span className="text-blue-600 font-bold text-xl">L</span>
-                  </div>
-                  <span className="text-xl font-bold">Law Level Up</span>
+            
+                  <img src="/assets/logos/lawlevelup_logo_dark.png" />
                 </Link>
                 
                 {/* Navigation */}
@@ -89,7 +87,7 @@ export default function RootLayout({ children }) {
               
               <footer className="bg-blue-600 text-white py-6 px-6">
                 <div className="max-w-7xl mx-auto">
-                  <p className="text-center text-blue-100">© {new Date().getFullYear()} Law Level Up. All rights reserved.</p>
+                  <p className="text-center text-blue-100">© {new Date().getFullYear()} LawLevelUp. All rights reserved.</p>
                 </div>
               </footer>
             </div>
