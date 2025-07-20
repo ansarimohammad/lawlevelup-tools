@@ -4,7 +4,10 @@ import { useAuth } from '../contexts/AuthContext';
 import MyFlashcards from '../components/MyFlashcards';
 
 export default function MyFlashcardsPage() {
-  const { isAuthenticated, isLoaded } = useAuth();
+  const { isSignedIn, isAuthenticated, isLoaded } = useAuth();
+  
+  // Use either isSignedIn or isAuthenticated, whichever is true
+  const userIsAuthenticated = isSignedIn || isAuthenticated;
   
   if (!isLoaded) {
     return (
@@ -36,7 +39,7 @@ export default function MyFlashcardsPage() {
         </div>
       </div>
       
-      {!isAuthenticated ? (
+      {!userIsAuthenticated ? (
         <div className="bg-white rounded-xl p-8 shadow-md text-center">
           <div className="inline-block p-4 bg-blue-100 rounded-full mb-4">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">

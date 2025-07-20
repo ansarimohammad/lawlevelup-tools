@@ -6,7 +6,9 @@ import FlashcardForm from './FlashcardForm';
 import Flashcard from './Flashcard';
 
 export default function MyFlashcards() {
-  const { isAuthenticated, userId } = useAuth();
+  const { isAuthenticated, isSignedIn, userId } = useAuth();
+  const userIsAuthenticated = isSignedIn || isAuthenticated;
+  
   const [flashcards, setFlashcards] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -17,7 +19,7 @@ export default function MyFlashcards() {
   
   // Fetch user's flashcards
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!userIsAuthenticated) return;
     
     const fetchFlashcards = async () => {
       try {
@@ -42,7 +44,7 @@ export default function MyFlashcards() {
     };
     
     fetchFlashcards();
-  }, [isAuthenticated]);
+  }, [userIsAuthenticated]);
   
   // Handle successful flashcard creation/update
   const handleFlashcardSuccess = (flashcard) => {
@@ -85,7 +87,7 @@ export default function MyFlashcards() {
     ? flashcards 
     : flashcards.filter(card => card.category === filterCategory);
   
-  if (!isAuthenticated) {
+  if (!userIsAuthenticated) {
     return (
       <div className="bg-white rounded-xl p-6 shadow-md text-center">
         <p className="text-gray-600">Please sign in to create and manage flashcards.</p>
