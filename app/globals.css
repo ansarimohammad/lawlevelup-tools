@@ -17,6 +17,16 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+  
+  /* Force light background for specific components */
+  .bg-white, .bg-blue-50 {
+    background-color: var(--background) !important;
+  }
+  
+  /* Ensure text is visible */
+  h1, p, .text-gray-800, .text-gray-600, .text-gray-700, .text-gray-900 {
+    color: var(--foreground) !important;
+  }
 }
 
 body {

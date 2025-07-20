@@ -15,6 +15,7 @@ export function AuthProvider({ children }) {
   const [authState, setAuthState] = useState({
     isLoaded: false,
     isAuthenticated: false,
+    isSignedIn: false, // Add isSignedIn property
     userId: null,
     role: null,
     email: null,
@@ -36,6 +37,7 @@ export function AuthProvider({ children }) {
         setAuthState({
           isLoaded: true,
           isAuthenticated: data.authenticated,
+          isSignedIn: isSignedIn || data.authenticated, // Set isSignedIn based on Clerk or our auth
           userId: data.userId,
           role: data.role || 'student',
           email: data.email,
@@ -47,6 +49,7 @@ export function AuthProvider({ children }) {
         setAuthState({
           isLoaded: true,
           isAuthenticated: false,
+          isSignedIn: isSignedIn, // Still use Clerk's isSignedIn if our API fails
           userId: null,
           role: null,
           email: null,

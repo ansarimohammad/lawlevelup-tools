@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
         <ClerkAuthSync />
         <html lang="en">
           <body
-            className={`${geistSans.variable} ${geistMono.variable} antialiased bg-blue-50 flex h-screen`}
+            className={`${geistSans.variable} ${geistMono.variable} antialiased flex h-screen`}
           >
             {/* Sidebar */}
             <div className="w-64 bg-blue-600 text-white h-screen fixed left-0 top-0 shadow-xl z-10">
@@ -50,6 +50,12 @@ export default function RootLayout({ children }) {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
                     <span>Flashcards</span>
+                  </Link>
+                  <Link href="/quizzes" className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <span>Practice Quizzes</span>
                   </Link>
                   <SignedIn>
                     <Link href="/my-flashcards" className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
