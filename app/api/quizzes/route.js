@@ -80,7 +80,7 @@ export async function POST(request) {
     } else if (userId) {
       // If using Clerk, get the user's name
       const user = auth.user;
-      userName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : 'Clerk User';
+      userName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : 'Student';
     }
 
     // Check if user is authenticated

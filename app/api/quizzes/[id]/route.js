@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Quiz from '@/models/Quiz';
+import User from '@/models/User';
 import { getAuth } from '@clerk/nextjs/server';
 import { verifyJWT } from '@/lib/auth/utils';
 
